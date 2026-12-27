@@ -32,7 +32,7 @@ story += [Paragraph("Architecture", s["Heading2"]), Preformatted("""Internet -> 
 notes = [("Deployment notes", "Terraform init, fmt, validate, plan and apply from the Codespace. Backend private IPs were then set in the Nginx upstream."),
          ("Test results", "Requests alternated between web-1 and web-2. web-3 served when both primaries were stopped. A repeated URL went from MISS to HIT. Custom error pages, HTTP 429 and health monitoring were tested."),
          ("Troubleshooting", "After the 502 test the backends were still stopped, so the health monitor reported all three down. Starting httpd on each backend restored them."),
-         ("Cleanup", "The stack was removed with terraform destroy and verified with an empty state and the EC2 check.")]
+         ("Cleanup", "The Codespaces free limit ran out, so the resources were imported into Terraform state on Git Bash and removed with terraform destroy, then verified with an empty state and the EC2 check.")]
 for title, text in notes:
     story += [Paragraph(title, s["Heading2"]), Paragraph(text, s["Normal"])]
 missing = []
